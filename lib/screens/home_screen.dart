@@ -71,6 +71,7 @@ class _HomeScreenState extends State<HomeScreen> {
       appBar: AppBar(
         title: const Text('My Tasks'),
         elevation: 0,
+        centerTitle: false,
         actions: [
           // Theme toggle button
           Consumer<ThemeProvider>(
@@ -78,7 +79,7 @@ class _HomeScreenState extends State<HomeScreen> {
               return IconButton(
                 icon: Icon(
                   themeProvider.isDarkMode ? Icons.light_mode : Icons.dark_mode,
-                  color: Theme.of(context).iconTheme.color,
+                  color: themeProvider.isDarkMode ? Colors.white : Theme.of(context).iconTheme.color,
                 ),
                 onPressed: () {
                   themeProvider.toggleTheme(!themeProvider.isDarkMode);
@@ -165,7 +166,9 @@ class _HomeScreenState extends State<HomeScreen> {
                         decoration: BoxDecoration(
                           color: todoProvider.selectedCategoryId == 'all'
                               ? AppColors.primary
-                              : AppColors.divider,
+                              : (Theme.of(context).brightness == Brightness.dark
+                                  ? const Color(0xFF374151)
+                                  : AppColors.divider),
                           borderRadius: BorderRadius.circular(AppRadius.full),
                         ),
                         child: Center(
@@ -177,7 +180,9 @@ class _HomeScreenState extends State<HomeScreen> {
                                 ?.copyWith(
                                   color: todoProvider.selectedCategoryId == 'all'
                                       ? Colors.white
-                                      : AppColors.textPrimary,
+                                      : (Theme.of(context).brightness == Brightness.dark
+                                          ? Colors.white
+                                          : AppColors.textPrimary),
                                   fontWeight: FontWeight.w600,
                                 ),
                           ),
@@ -274,6 +279,8 @@ class _HomeScreenState extends State<HomeScreen> {
     TodoProvider todoProvider,
   ) {
     final isSelected = todoProvider.filterType == filterType;
+    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
+    
     return Expanded(
       child: GestureDetector(
         onTap: () {
@@ -282,14 +289,18 @@ class _HomeScreenState extends State<HomeScreen> {
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
           decoration: BoxDecoration(
-            color: isSelected ? AppColors.primary : AppColors.divider,
+            color: isSelected
+                ? AppColors.primary
+                : (isDarkMode ? const Color(0xFF374151) : AppColors.divider),
             borderRadius: BorderRadius.circular(AppRadius.md),
           ),
           child: Center(
             child: Text(
               label,
               style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                color: isSelected ? Colors.white : AppColors.textPrimary,
+                color: isSelected
+                    ? Colors.white
+                    : (isDarkMode ? Colors.white : AppColors.textPrimary),
                 fontWeight: FontWeight.w600,
               ),
             ),

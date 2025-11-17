@@ -18,6 +18,8 @@ class CategoryChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
+    
     return GestureDetector(
       onTap: onTap,
       child: Container(
@@ -28,12 +30,16 @@ class CategoryChip extends StatelessWidget {
         decoration: BoxDecoration(
           color: isSelected
               ? category.getColor()
-              : category.getColor().withValues(alpha: 0.1),
+              : (isDarkMode
+                  ? const Color(0xFF374151)
+                  : category.getColor().withValues(alpha: 0.1)),
           borderRadius: BorderRadius.circular(AppRadius.full),
           border: Border.all(
             color: isSelected
                 ? category.getColor()
-                : category.getColor().withValues(alpha: 0.3),
+                : (isDarkMode
+                    ? const Color(0xFF4B5563)
+                    : category.getColor().withValues(alpha: 0.3)),
             width: 1.5,
           ),
         ),
@@ -48,7 +54,9 @@ class CategoryChip extends StatelessWidget {
             Text(
               category.name,
               style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                color: isSelected ? Colors.white : category.getColor(),
+                color: isSelected
+                    ? Colors.white
+                    : (isDarkMode ? Colors.white : category.getColor()),
                 fontWeight: FontWeight.w600,
               ),
             ),

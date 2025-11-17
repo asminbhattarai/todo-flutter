@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import 'package:to_do/models/todo_model.dart';
 
 import 'package:to_do/providers/category_provider.dart';
+import 'package:to_do/providers/theme_provider.dart' show ThemeProvider;
 import 'package:to_do/providers/todo_provider.dart';
 
 import 'package:to_do/utils/constants.dart';
@@ -99,6 +100,22 @@ class _AddEditScreenState extends State<AddEditScreen> {
           icon: const Icon(Icons.arrow_back),
           onPressed: () => Navigator.of(context).pop(),
         ),
+        actions: [
+          // Theme toggle button
+          Consumer<ThemeProvider>(
+            builder: (context, themeProvider, _) {
+              return IconButton(
+                icon: Icon(
+                  themeProvider.isDarkMode ? Icons.light_mode : Icons.dark_mode,
+                  color: themeProvider.isDarkMode ? Colors.white : Theme.of(context).iconTheme.color,
+                ),
+                onPressed: () {
+                  themeProvider.toggleTheme(!themeProvider.isDarkMode);
+                },
+              );
+            },
+          ),
+        ],
       ),
       body: Consumer<CategoryProvider>(
         builder: (context, categoryProvider, _) {
@@ -166,7 +183,11 @@ class _AddEditScreenState extends State<AddEditScreen> {
                   child: Container(
                     padding: const EdgeInsets.all(AppSpacing.md),
                     decoration: BoxDecoration(
-                      border: Border.all(color: AppColors.border),
+                      border: Border.all(
+                        color: Theme.of(context).brightness == Brightness.dark
+                            ? const Color(0xFF4B5563)
+                            : AppColors.border,
+                      ),
                       borderRadius: BorderRadius.circular(AppRadius.lg),
                     ),
                     child: Row(
@@ -192,7 +213,11 @@ class _AddEditScreenState extends State<AddEditScreen> {
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
                   decoration: BoxDecoration(
-                    border: Border.all(color: AppColors.border),
+                    border: Border.all(
+                      color: Theme.of(context).brightness == Brightness.dark
+                          ? const Color(0xFF4B5563)
+                          : AppColors.border,
+                    ),
                     borderRadius: BorderRadius.circular(AppRadius.lg),
                   ),
                   child: DropdownButton<String>(
@@ -201,6 +226,9 @@ class _AddEditScreenState extends State<AddEditScreen> {
                         : _selectedCategoryId,
                     isExpanded: true,
                     underline: const SizedBox(),
+                    dropdownColor: Theme.of(context).brightness == Brightness.dark
+                      ? const Color(0xFF1F2937)
+                      : Colors.white,
                     items: categoryProvider.categories.map((category) {
                       return DropdownMenuItem<String>(
                         value: category.id,
@@ -211,7 +239,10 @@ class _AddEditScreenState extends State<AddEditScreen> {
                               style: const TextStyle(fontSize: 18),
                             ),
                             const SizedBox(width: AppSpacing.sm),
-                            Text(category.name),
+                            Text(
+                              category.name,
+                              style: Theme.of(context).textTheme.bodyMedium,
+                            ),
                           ],
                         ),
                       );

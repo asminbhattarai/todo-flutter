@@ -48,6 +48,17 @@ class TodoItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isOverdue = todo.dueDate.isOverdue();
+    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
+    final textColor = isDarkMode ? Colors.white : AppColors.textPrimary;
+    final secondaryTextColor = isDarkMode 
+        ? Colors.white.withValues(alpha: 0.7) 
+        : AppColors.textSecondary;
+    final surfaceColor = isDarkMode 
+        ? const Color(0xFF374151) 
+        : AppColors.surface;
+    final borderColor = isDarkMode 
+        ? const Color(0xFF4B5563) 
+        : (todo.isCompleted ? AppColors.divider : AppColors.border);
 
     return Slidable(
       endActionPane: ActionPane(
@@ -70,10 +81,10 @@ class TodoItem extends StatelessWidget {
             vertical: AppSpacing.sm,
           ),
           decoration: BoxDecoration(
-            color: AppColors.surface,
+            color: surfaceColor,
             borderRadius: BorderRadius.circular(AppRadius.lg),
             border: Border.all(
-              color: todo.isCompleted ? AppColors.divider : AppColors.border,
+              color: borderColor,
               width: 1,
             ),
             boxShadow: [
@@ -99,7 +110,7 @@ class TodoItem extends StatelessWidget {
                       border: Border.all(
                         color: todo.isCompleted
                             ? AppColors.primary
-                            : AppColors.border,
+                            : borderColor,
                         width: 2,
                       ),
                       color: todo.isCompleted
@@ -131,8 +142,8 @@ class TodoItem extends StatelessWidget {
                               ? TextDecoration.lineThrough
                               : TextDecoration.none,
                           color: todo.isCompleted
-                              ? AppColors.textSecondary
-                              : AppColors.textPrimary,
+                              ? secondaryTextColor
+                              : textColor,
                         ),
                       ),
                       const SizedBox(height: AppSpacing.xs),
@@ -143,7 +154,7 @@ class TodoItem extends StatelessWidget {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                            color: AppColors.textSecondary,
+                            color: secondaryTextColor,
                           ),
                         ),
                       const SizedBox(height: AppSpacing.sm),
@@ -216,7 +227,7 @@ class TodoItem extends StatelessWidget {
                                 ?.copyWith(
                                   color: isOverdue
                                       ? AppColors.error
-                                      : AppColors.textSecondary,
+                                      : secondaryTextColor,
                                   fontWeight: isOverdue
                                       ? FontWeight.w600
                                       : FontWeight.w400,
